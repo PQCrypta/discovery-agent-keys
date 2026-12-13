@@ -33,7 +33,7 @@ These fingerprints are published on three separate origins — trust them only i
 
 1. **This repository** (github.com, third-party hosted).
 2. **The documentation page** — https://pqcrypta.com/discovery/guide.php#verify (served from `pqcrypta.com`, a different origin than the `api.pqcrypta.com` that serves the binaries).
-3. **A DNSSEC-signed DNS TXT record** on `_pqcrypta-signing.pqcrypta.com`. The `pqcrypta.com` zone is DNSSEC-signed (DS present in the `.com` root), so this record is cryptographically authenticated end-to-end:
+3. **A DNSSEC-signed DNS TXT record** on `_pqcrypta-signing.pqcrypta.com`. The `pqcrypta.com` zone is DNSSEC-signed: its DS record is in the `.com` zone, whose own DS is in the root zone, so a validating resolver authenticates this record from the root's trust anchor down:
 
    ```bash
    delv TXT _pqcrypta-signing.pqcrypta.com   # expect: "fully validated"
