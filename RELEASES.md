@@ -2,6 +2,7 @@
 
 Append-only record of each release's signed SHA256SUMS (Ed25519 + ML-DSA-65).
 
+- `releases/2026-12-14-v1.0.63/`
 - `releases/2026-12-07-v1.0.62/`
 - `releases/2026-11-30-v1.0.61/`
 - `releases/2026-11-23-v1.0.60/`
